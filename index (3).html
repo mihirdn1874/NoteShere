@@ -90,6 +90,20 @@ input[type=color]{height:52px;padding:6px}
 @keyframes sload{from{transform:scaleX(0)}}
 @media(prefers-reduced-motion:reduce){.sl-logo,.sl-ring,.sl-name,.sl-name span,.wm b,.gate .wel,.sl-line i{animation:none!important}}
 :root{--blue:var(--acc);--aqua:var(--acc2);--mut:var(--mute);--glass:var(--card);--edge:var(--line);--g:linear-gradient(135deg,var(--acc),var(--acc2))}.glass{backdrop-filter:blur(22px) saturate(1.5);-webkit-backdrop-filter:blur(22px) saturate(1.5);box-shadow:var(--sh)}.pri{background:var(--g)}.gstage{position:relative;width:250px;margin:0 auto}.bub{right:-8%}
+/* smooth splash: only transform and opacity move */
+@keyframes slrise{from{opacity:0;transform:translateY(20px)}}
+.sl-name,#splash .sl-name{animation:none;filter:none}
+.sl-logo{animation:slin .8s cubic-bezier(.34,1.56,.64,1) backwards;box-shadow:0 0 40px 6px rgba(120,100,255,.6)}
+.sl-name span{will-change:transform,opacity}
+.orbs i{filter:none;background:radial-gradient(circle,var(--o1),transparent 68%)!important}
+body:has(#splash:not(.out)) .orbs{display:none}
+.hint{font-size:13px;color:var(--mut);margin:4px 0}
+.fab2{position:fixed;right:20px;bottom:calc(24px + env(safe-area-inset-bottom,0px));z-index:15;display:flex;flex-direction:column;align-items:flex-end;gap:10px}
+.fab2 .plus{width:64px;height:64px;padding:0;font-size:32px}
+#view .vx{top:calc(14px + env(safe-area-inset-top,0px));right:14px}
+#view .vb{position:absolute;top:auto;right:auto;bottom:calc(18px + env(safe-area-inset-bottom,0px));color:#fff;background:#ffffff26}
+#view .prev{left:14px}#view .next{right:14px}#view .dl{left:50%;translate:-50% 0;white-space:nowrap}
+#view .count{position:absolute;top:calc(24px + env(safe-area-inset-top,0px));left:18px;color:#fff}
 </style></head><body>
 <div class="orbs" aria-hidden="true"><i></i><i></i><i></i></div>
 <div id="splash" aria-hidden="true"><div class="sl-logo"><i class="sl-ring"></i><svg width="50" height="50" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1 0-5H20"/></svg></div><div class="sl-name"><span style="--d:0">N</span><span style="--d:1">o</span><span style="--d:2">t</span><span style="--d:3">e</span><span style="--d:4">S</span><span style="--d:5">h</span><span style="--d:6">e</span><span style="--d:7">r</span><span style="--d:8">e</span><span style="--d:9">.</span><span style="--d:10">O</span></div><div class="sl-line"><i></i></div><p>Designed and created with Mihir</p></div><main id="app"></main><div id="toast" class="glass" role="status"></div>
@@ -116,7 +130,7 @@ const extra=()=>{let a=[];try{a=JSON.parse(localStorage.getItem('subs'))||[]}cat
  rows.forEach(r=>{if(!SUBS.concat(a).some(s=>s.id===r.subject))a.push({id:r.subject,name:r.subject,icon:'📘',color:'#5B6CFF'})});return a};
 function show(fn,live){page=()=>{const a=$('app');a.replaceChildren();fn(a);
  if(me&&fn!==login){const box=el('div',{className:'glass card',hidden:!prof},el('h2',{textContent:me.name}),el('p',{textContent:me.email}),el('div',{className:'row'},btn('🔄 Refresh and start over',restart,'pri')));
-  a.prepend(el('div',{className:'row'},btn('👤 '+me.name,()=>{prof=!prof;box.hidden=!prof})),box)}};page.live=live;page();scrollTo(0,0);if(live&&me)refresh()}
+  a.prepend(el('div',{className:'row'},btn('👤 '+me.name,()=>{prof=!prof;box.hidden=!prof},'pri')),el('p',{className:'hint',textContent:'☝️ Refresh ba logout korte nijer profile name-e click korun'}),box)}};page.live=live;page();scrollTo(0,0);if(live&&me)refresh()}
 
 function mascot(){return `<svg class="mas" viewBox="0 0 240 270" role="img" aria-label="Friendly assistant waving hello"><defs><linearGradient id="gs" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FFDDBF"/><stop offset="1" stop-color="#F0B088"/></linearGradient><linearGradient id="gb" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#6C7BFF"/><stop offset="1" stop-color="#B25BFF"/></linearGradient><linearGradient id="gh" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#2B2058"/><stop offset="1" stop-color="#5A3A9A"/></linearGradient></defs><ellipse cx="120" cy="266" rx="74" ry="8" fill="#000" opacity=".16"/><g class="fl"><path d="M46 270c0-50 34-74 74-74s74 24 74 74z" fill="url(#gb)"/><path d="M98 200l22 26 22-26" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" opacity=".85"/><path d="M62 236c-14 12-18 24-14 34" fill="none" stroke="url(#gb)" stroke-width="24" stroke-linecap="round"/><g class="arm"><path d="M180 230L212 164" stroke="url(#gb)" stroke-width="24" stroke-linecap="round" fill="none"/><g class="hand"><circle cx="214" cy="152" r="15" fill="url(#gs)"/><g fill="url(#gs)"><ellipse cx="204" cy="134" rx="4.6" ry="11" transform="rotate(-20 204 134)"/><ellipse cx="213" cy="129" rx="4.6" ry="12.5"/><ellipse cx="223" cy="132" rx="4.6" ry="11" transform="rotate(16 223 132)"/><ellipse cx="229" cy="144" rx="4.2" ry="9" transform="rotate(42 229 144)"/></g></g></g><rect x="104" y="170" width="32" height="34" rx="12" fill="#E8A57C"/><g class="hd"><circle cx="62" cy="124" r="11" fill="#F0B088"/><circle cx="178" cy="124" r="11" fill="#F0B088"/><ellipse cx="120" cy="118" rx="58" ry="64" fill="url(#gs)"/><path d="M58 116c-6-56 30-76 64-76s70 22 60 76c-10-28-34-40-62-40S66 90 58 116z" fill="url(#gh)"/><path d="M92 46c18-12 46-10 62 4-22-6-42-4-62-4z" fill="#fff" opacity=".18"/><g class="ft"><ellipse cx="98" cy="122" rx="13" ry="15" fill="#fff"/><ellipse cx="142" cy="122" rx="13" ry="15" fill="#fff"/><g class="pp"><circle cx="98" cy="123" r="7.5" fill="#1B1840"/><circle cx="142" cy="123" r="7.5" fill="#1B1840"/><circle cx="95.5" cy="119.5" r="2.4" fill="#fff"/><circle cx="139.5" cy="119.5" r="2.4" fill="#fff"/></g><ellipse class="lid" cx="98" cy="122" rx="13.6" ry="15.6" fill="url(#gs)"/><ellipse class="lid" cx="142" cy="122" rx="13.6" ry="15.6" fill="url(#gs)"/><path d="M84 100q14-9 28-1M128 99q14-8 28 1" fill="none" stroke="#2B2058" stroke-width="4.5" stroke-linecap="round"/><path d="M120 130q-6 12 3 14" fill="none" stroke="#D08E66" stroke-width="3" stroke-linecap="round"/><circle cx="82" cy="146" r="9" fill="#FF8FA3" opacity=".4"/><circle cx="158" cy="146" r="9" fill="#FF8FA3" opacity=".4"/><g class="mo"><path d="M100 152q20 26 40 0z" fill="#7A2E4A"/><path d="M104 153q16 6 32 0v-2h-32z" fill="#fff"/></g></g></g></g></svg>`}
 const HI=['Hi, hello!'];let hi=0,lk=0;
@@ -151,8 +165,9 @@ async function upload(list,s,old){for(const f of list){
  await refresh()}
 function picker(accept,fn,multiple=true){const i=el('input',{type:'file',accept,multiple,onchange:()=>fn([...i.files])});i.click()}
 
-function tile(f,s){const t=el('div',{className:'glass tile'},
- f.pdf?el('a',{className:'btn glass',href:f.url,target:'_blank',rel:'noopener',textContent:'📄 Open PDF'}):el('img',{src:f.url,alt:f.name,loading:'lazy',onclick:()=>viewer(f)}),el('small',{textContent:f.name.slice(0,28)}));
+const dl=(f,c='btn glass')=>el('a',{className:c,href:f.url+'&download='+encodeURIComponent(f.name),textContent:'⬇️ Download'});
+function tile(f,s,list=[f]){const t=el('div',{className:'glass tile'},
+ f.pdf?el('a',{className:'btn glass',href:f.url,target:'_blank',rel:'noopener',textContent:'📄 Open PDF'}):el('img',{src:f.url,alt:f.name,loading:'lazy',onclick:()=>{const l=list.filter(x=>!x.pdf);viewer(l,l.indexOf(f))}}),el('small',{textContent:f.name.slice(0,28)}),dl(f));
  if(f.owner===uid){const r=el('div',{className:'row'});
   if(s)r.append(btn('Edit',()=>picker(f.pdf?'application/pdf':'image/*',l=>upload(l,s,f),false)));
   let sure=false;const del=btn('Delete',async()=>{if(!sure){sure=true;del.textContent='Sure?';return}
@@ -161,26 +176,36 @@ function tile(f,s){const t=el('div',{className:'glass tile'},
  return t}
 
 function subject(s){return a=>{back(a,give);a.append(el('h2',{textContent:s.icon+' '+s.name}),
- el('div',{className:'row'},btn('Pictures',()=>picker('image/*',l=>upload(l,s)),'pri'),btn('PDF files',()=>picker('application/pdf',l=>upload(l,s)),'pri')));
+ el('p',{className:'hint',textContent:'Picture ba PDF add korte nicher + button-e click korun. Ekshathe onek chobi select kora jay. Chobi-te tap kore swipe korun.'}));
  const fs=rows.filter(f=>f.subject===s.id&&f.owner===uid);
- a.append(el('div',{className:'grid'},...fs.map(f=>tile(f,s))));
- if(!fs.length)a.append(el('p',{textContent:'Ekhono kichu nai. Prothom note ta add koro.'}))}}
+ a.append(el('div',{className:'grid'},...fs.map(f=>tile(f,s,fs))));
+ if(!fs.length)a.append(el('p',{textContent:'Ekhono kichu nai. Prothom note ta add koro.'}));
+ const menu=el('div',{className:'row',hidden:true},btn('🖼️ Add picture',()=>picker('image/*',l=>upload(l,s)),'pri'),btn('📄 Add PDF',()=>picker('application/pdf',l=>upload(l,s)),'pri'));
+ const plus=btn('+',()=>menu.hidden=!menu.hidden,'pri plus');plus.ariaLabel='Add picture or PDF';
+ a.append(el('div',{style:'height:110px'}),el('div',{className:'fab2'},menu,plus))}}
 
-function see(a){back(a,home);a.append(el('h2',{textContent:'See notes'}));
+function see(a){back(a,home);a.append(el('h2',{textContent:'See notes'}),el('p',{className:'hint',textContent:'Chobi-te tap kore swipe korun. Save korte Download chapun.'}));
  const g={};rows.forEach(f=>(g[f.owner]??=[]).push(f));
  for(const fs of Object.values(g)){const c=el('div',{className:'glass card'},el('h2',{textContent:fs[0].sender})),sub={};
   fs.forEach(f=>(sub[f.subject]??=[]).push(f));
-  for(const [n,l] of Object.entries(sub))c.append(el('p',{textContent:n+' ('+l.length+')'}),el('div',{className:'grid'},...l.map(f=>tile(f))));a.append(c)}
+  for(const [n,l] of Object.entries(sub))c.append(el('p',{textContent:n+' ('+l.length+')'}),el('div',{className:'grid'},...l.map(f=>tile(f,null,l))));a.append(c)}
  if(!rows.length)a.append(el('p',{textContent:'Keu ekhono notes pathay nai.'}))}
 
-function viewer(f){let s=1,x=0,y=0,dist=0;const p=new Map(),img=el('img',{src:f.url,alt:f.name,draggable:false}),v=el('div',{id:'view'},img,btn('Close',()=>v.remove()));
+function viewer(list,i){let s=1,x=0,y=0,dist=0,start=null,multi=false;const p=new Map(),img=el('img',{draggable:false}),count=el('span',{className:'count'}),link=dl(list[i],'btn vb dl');
  const draw=()=>{if(s<=1){s=1;x=y=0}img.style.transform=`translate(${x}px,${y}px) scale(${s})`};
- v.onpointerdown=e=>p.set(e.pointerId,e);
+ const go=n=>{i=(n+list.length)%list.length;s=1;draw();const f=list[i];img.src=f.url;img.alt=f.name;link.href=dl(f).href;count.textContent=(i+1)+' / '+list.length};
+ const close=()=>history.back(),key=e=>{if(e.key==='ArrowRight')go(i+1);if(e.key==='ArrowLeft')go(i-1);if(e.key==='Escape')close()};
+ const v=el('div',{id:'view'},img,count,btn('Close',close,'glass vx'),btn('‹',()=>go(i-1),'glass vb prev'),link,btn('›',()=>go(i+1),'glass vb next'));
+ v.onpointerdown=e=>{if(e.target.closest('button,a'))return;p.set(e.pointerId,e);if(p.size===1){start=e;multi=false}else multi=true};
  v.onpointermove=e=>{const o=p.get(e.pointerId);if(!o)return;p.set(e.pointerId,e);
-  if(p.size===2){const [a,b]=[...p.values()],n=Math.hypot(a.clientX-b.clientX,a.clientY-b.clientY);if(dist)s=Math.min(8,s*n/dist);dist=n}else if(s>1){x+=e.clientX-o.clientX;y+=e.clientY-o.clientY}draw()};
- v.onpointerup=v.onpointercancel=e=>{p.delete(e.pointerId);dist=0};
+  if(p.size===2){const [a,b]=[...p.values()],n=Math.hypot(a.clientX-b.clientX,a.clientY-b.clientY);if(dist)s=Math.min(8,s*n/dist);dist=n}else if(s>1){x+=e.clientX-o.clientX;y+=e.clientY-o.clientY}
+  else{img.style.transform=`translateX(${e.clientX-start.clientX}px)`;return}draw()};
+ v.onpointerup=v.onpointercancel=e=>{if(!p.delete(e.pointerId))return;dist=0;if(p.size||s>1)return;
+  const dx=e.clientX-start.clientX;if(!multi&&e.type==='pointerup'&&Math.abs(dx)>60&&Math.abs(dx)>Math.abs(e.clientY-start.clientY))go(i+(dx<0?1:-1));else draw()};
  v.onwheel=e=>{e.preventDefault();s=Math.min(8,s*(e.deltaY<0?1.15:.87));draw()};
- v.ondblclick=()=>{s=s>1?1:2.5;draw()};document.body.append(v)}
+ v.ondblclick=e=>{if(e.target.closest('button,a'))return;s=s>1?1:2.5;draw()};
+ history.pushState({view:1},'');addEventListener('popstate',()=>{v.remove();removeEventListener('keydown',key)},{once:true});addEventListener('keydown',key);
+ document.body.append(v);go(i)}
 
 setTimeout(async()=>{const {data}=await sb.auth.getSession(),u=data.session?.user;$('splash').classList.add('out');
  if(u){uid=u.id;me={name:u.user_metadata.full_name||u.email,email:u.email};show(home)}else show(login)},3200);
